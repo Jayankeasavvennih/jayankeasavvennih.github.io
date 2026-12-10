@@ -60,32 +60,32 @@ export default function App() {
           {featured.map((project, index) => (
             <motion.article className={`project-card project-${index + 1}`} key={project.name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={fade}>
               <div className="project-art">
-  <img
-    src={project.image}
-    alt={`${project.name} application screenshot`}
-    className="project-image"
-    loading="lazy"
-  />
-  <span className="art-number">0{index + 1}</span>
-</div>
+                <img
+                  src={project.image}
+                  alt={`${project.name} application screenshot`}
+                  className="project-image"
+                  loading="lazy"
+                />
+                <span className="art-number">0{index + 1}</span>
+              </div>
               <div className="project-body"><div className="project-category">{project.category}</div><h3>{project.name}</h3><p>{project.summary}</p><p className="contribution">{project.contribution}</p>
                 <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-                <div className="project-footer"><div className="store-links">{project.appStore && <StoreLink href={project.appStore}><Smartphone size={14}/> App Store</StoreLink>}{project.play && <StoreLink href={project.play}><Globe size={14}/> Google Play</StoreLink>}</div></div>
+                <div className="project-footer"><div className="store-links">{project.appStore && <StoreLink href={project.appStore}><Smartphone size={14} /> App Store</StoreLink>}{project.play && <StoreLink href={project.play}><Globe size={14} /> Google Play</StoreLink>}</div></div>
               </div>
             </motion.article>
           ))}
         </div>
         <div className="more-projects">
           <div className="more-title"><span>MORE PROJECTS</span><span>02 CASE STUDIES</span></div>
-          {more.map((project) => <article className="mini-project" key={project.name}><div><div className="project-category">{project.category}</div><h3>{project.name}</h3><p>{project.summary}</p><div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></div><div className="mini-links">{project.appStore && <StoreLink href={project.appStore}><Smartphone size={14}/> App Store</StoreLink>}{project.play && <StoreLink href={project.play}><Globe size={14}/> Google Play</StoreLink>}</div></article>)}
+          {more.map((project) => <article className="mini-project" key={project.name}><div><div className="project-category">{project.category}</div><h3>{project.name}</h3><p>{project.summary}</p><div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></div><div className="mini-links">{project.appStore && <StoreLink href={project.appStore}><Smartphone size={14} /> App Store</StoreLink>}{project.play && <StoreLink href={project.play}><Globe size={14} /> Google Play</StoreLink>}</div></article>)}
         </div>
       </section>
 
-      <section className="about-section" id="about"><div className="wrap about-grid"><div><div className="eyebrow">A LITTLE ABOUT ME</div><h2>Practical engineering.<br/><span>People-first thinking.</span></h2></div><div className="about-copy"><p>I build mobile and web applications that help people get work done. My strongest experience is in Flutter, where I've worked on production applications across asset management, task workflows, fleet operations, agriculture and solar operations.</p><p>In my current role, I contribute to a solar operations and maintenance product used across 50+ plants. My work centres on mobile experiences, API integration, field workflows, maps and offline-friendly behaviour. I also work with React and collaborate across backend and deployment workflows.</p><p>I value clear communication, maintainable code and understanding the conditions in which an application is actually used.</p><a className="text-link" href="https://www.linkedin.com/in/jayan-keasav-vennih-r-n" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16}/></a></div></div></section>
+      <section className="about-section" id="about"><div className="wrap about-grid"><div><div className="eyebrow">A LITTLE ABOUT ME</div><h2>Practical engineering.<br /><span>People-first thinking.</span></h2></div><div className="about-copy"><p>I build mobile and web applications that help people get work done. My strongest experience is in Flutter, where I've worked on production applications across asset management, task workflows, fleet operations, agriculture and solar operations.</p><p>In my current role, I contribute to a solar operations and maintenance product used across 50+ plants. My work centres on mobile experiences, API integration, field workflows, maps and offline-friendly behaviour. I also work with React and collaborate across backend and deployment workflows.</p><p>I value clear communication, maintainable code and understanding the conditions in which an application is actually used.</p><a className="text-link" href="https://www.linkedin.com/in/jayan-keasav-vennih-r-n" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a></div></div></section>
 
-      <section className="section wrap" id="skills"><div className="section-heading"><div><div className="eyebrow">TOOLKIT</div><h2>What I work with.</h2></div><p>A practical toolkit spanning mobile, frontend, backend and delivery.</p></div><div className="skills-grid">{skills.map((skill, i) => {const icons = [Smartphone, Layers3, Server, Cloud]; const Icon = icons[i]; return <div className="skill-card" key={skill.group}><div className="skill-icon"><Icon size={21}/></div><h3>{skill.group}</h3><div className="tags">{skill.items.map(item => <span key={item}>{item}</span>)}</div></div>})}</div></section>
+      <section className="section wrap" id="skills"><div className="section-heading"><div><div className="eyebrow">TOOLKIT</div><h2>What I work with.</h2></div><p>A practical toolkit spanning mobile, frontend, backend and delivery.</p></div><div className="skills-grid">{skills.map((skill, i) => { const icons = [Smartphone, Layers3, Server, Cloud]; const Icon = icons[i]; return <div className="skill-card" key={skill.group}><div className="skill-icon"><Icon size={21} /></div><h3>{skill.group}</h3><div className="tags">{skill.items.map(item => <span key={item}>{item}</span>)}</div></div> })}</div></section>
 
-      <section className="contact-section" id="contact"><div className="wrap contact-inner"><div className="eyebrow">HAVE A PROJECT OR ROLE IN MIND?</div><h2>Let's build something<br/><span>that matters.</span></h2><p>I'm open to discussing software development opportunities and interesting product work.</p><a className="button button-primary" href="mailto:jayankeasavvennih@gmail.com"><Mail size={17}/> jayankeasavvennih@gmail.com <ArrowUpRight size={16}/></a><div className="contact-social"><a href="https://github.com/Jayankeasavvennih" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a><a href="https://www.linkedin.com/in/jayan-keasav-vennih-r-n" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14}/></a></div></div></section>
+      <section className="contact-section" id="contact"><div className="wrap contact-inner"><div className="eyebrow">HAVE A PROJECT OR ROLE IN MIND?</div><h2>Let's build something<br /><span>that matters.</span></h2><p>I'm open to discussing software development opportunities and interesting product work.</p><a className="button button-primary" href="mailto:jayankeasavvennih@gmail.com"><Mail size={17} /> jayankeasavvennih@gmail.com <ArrowUpRight size={16} /></a><div className="contact-social"><a href="https://github.com/Jayankeasavvennih" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a><a href="https://www.linkedin.com/in/jayan-keasav-vennih-r-n" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a></div></div></section>
       <footer className="footer wrap"><a className="brand" href="#home">Jayan Keasav Vennih R N<span>.</span></a><span>Designed & built with React · © {new Date().getFullYear()} Jayan Keasav Vennih R N</span><a href="#home">Back to top ↑</a></footer>
     </main>
   )
