@@ -8,7 +8,10 @@ export type Project = {
   play?: string
   appStore?: string
   featured?: boolean
-  image: string
+  images: {
+    mobile: string[]
+    web?: string[]
+  }
 }
 
 export const projects: Project[] = [
@@ -21,7 +24,17 @@ export const projects: Project[] = [
     highlights: ['Preventive and corrective maintenance workflows', 'Technician operations and asset management', 'GPS and map-based plant context', 'Photo uploads and offline-friendly workflows'],
     play: 'https://play.google.com/store/apps/details?id=com.bge.eng.prod',
     featured: true,
-    image: '/images/projects/brighter-app.png',
+    images: {
+      mobile: [
+        '/images/projects/brighter-app/mobile-1.webp',
+        '/images/projects/brighter-app/mobile-2.webp',
+        '/images/projects/brighter-app/mobile-3.webp',
+      ],
+      web: [
+        '/images/projects/brighter-app/web-1.png',
+        '/images/projects/brighter-app/web-2.png',
+      ]
+    },
   },
   {
     name: 'MyThings',
@@ -33,7 +46,16 @@ export const projects: Project[] = [
     play: 'https://play.google.com/store/apps/details?id=com.mythings.app',
     appStore: 'https://apps.apple.com/in/app/mythings/id1624851591',
     featured: true,
-    image: '/images/projects/mythings.png',
+    images: {
+      mobile: ['/images/projects/mythings/mobile-1.webp',
+        '/images/projects/mythings/mobile-2.webp',
+        '/images/projects/mythings/mobile-3.webp'
+      ],
+      web: [
+        '/images/projects/mythings/web-1.webp',
+        '/images/projects/mythings/web-2.webp'
+      ]
+    },
   },
   {
     name: 'FlagUp',
@@ -45,7 +67,16 @@ export const projects: Project[] = [
     play: 'https://play.google.com/store/apps/details?id=app.flagup.com',
     appStore: 'https://apps.apple.com/in/app/flagup/id6747434333',
     featured: true,
-    image: '/images/projects/flagup.png',
+    images: {
+      mobile: ['/images/projects/flagup/mobile-1.webp',
+        '/images/projects/flagup/mobile-2.webp',
+        '/images/projects/flagup/mobile-3.webp'
+      ],
+      web: [
+        '/images/projects/flagup/web-1.webp',
+        '/images/projects/flagup/web-2.webp'
+      ]
+    },
   },
   {
     name: 'FleetYes',
@@ -56,7 +87,16 @@ export const projects: Project[] = [
     highlights: ['Mobile-first fleet workflows', 'Production app delivery'],
     play: 'https://play.google.com/store/apps/details?id=com.fleetyes.afp',
     appStore: 'https://apps.apple.com/in/app/fleetyes-afp/id6748867679',
-    image: '/images/projects/fleetyes.png',
+    images: {
+      mobile: ['/images/projects/fleetyes/mobile-1.webp',
+        '/images/projects/fleetyes/mobile-2.webp',
+        '/images/projects/fleetyes/mobile-3.webp'
+      ],
+      web: [
+        '/images/projects/fleetyes/web-1.webp',
+        '/images/projects/fleetyes/web-2.webp'
+      ]
+    },
   },
   {
     name: 'FarmingUK',
@@ -67,7 +107,10 @@ export const projects: Project[] = [
     highlights: ['News and content browsing', 'API-connected content screens', 'Offline-friendly reading experience'],
     play: 'https://play.google.com/store/apps/details?id=com.farminguk.agrios.android',
     appStore: 'https://apps.apple.com/in/app/farminguk/id6450222438',
-    image: '/images/projects/farminguk.png',
+    images: {
+      mobile: ['/images/projects/farminguk/mobile-1.webp'],
+      web: ['/images/projects/farminguk/web-1.webp']
+    },
   },
 ]
 
