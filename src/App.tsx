@@ -18,7 +18,7 @@ export default function App() {
   return (
     <main>
       <nav className="nav wrap">
-        <a className="brand" href="#home">JK<span>.</span></a>
+        <a className="brand" href="#home">Jayan Keasav Vennih R N<span>.</span></a>
         <div className="nav-links">
           <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
         </div>
