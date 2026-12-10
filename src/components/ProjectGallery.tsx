@@ -34,52 +34,60 @@ export default function ProjectGallery({
     }
 
     return (
-        <div className={`project-art ${device}-gallery`}>
-            {hasWeb && (
-                <div className="gallery-tabs">
-                    <button
-                        className={device === 'mobile' ? 'active' : ''}
-                        onClick={() => changeDevice('mobile')}
-                    >
-                        Mobile
-                    </button>
-                    <button
-                        className={device === 'web' ? 'active' : ''}
-                        onClick={() => changeDevice('web')}
-                    >
-                        Web
-                    </button>
+        <div className="project-gallery">
+            {(hasWeb || images.length > 1) && (
+                <div className="gallery-toolbar">
+                    {hasWeb && (
+                        <div className="gallery-tabs">
+                            <button
+                                className={`gallery-tab${device === 'mobile' ? ' active' : ''}`}
+                                onClick={() => changeDevice('mobile')}
+                            >
+                                Mobile
+                            </button>
+                            <button
+                                className={`gallery-tab${device === 'web' ? ' active' : ''}`}
+                                onClick={() => changeDevice('web')}
+                            >
+                                Web
+                            </button>
+                        </div>
+                    )}
+                    {images.length > 1 && (
+                        <div className="gallery-count">
+                            {currentIndex + 1} / {images.length}
+                        </div>
+                    )}
                 </div>
             )}
 
-            <img
-                src={images[currentIndex]}
-                alt={`${projectName} ${device} screenshot ${currentIndex + 1}`}
-                className="project-image"
-                loading="lazy"
-            />
+            <div className="gallery-stage">
+                <img
+                    src={images[currentIndex]}
+                    alt={`${projectName} ${device} screenshot ${currentIndex + 1}`}
+                    className={`gallery-image ${device}`}
+                    loading="lazy"
+                />
 
-            {images.length > 1 && (
-                <>
-                    <button
-                        className="gallery-arrow previous"
-                        onClick={() => move(-1)}
-                        aria-label="Previous screenshot"
-                    >
-                        <ChevronLeft />
-                    </button>
-                    <button
-                        className="gallery-arrow next"
-                        onClick={() => move(1)}
-                        aria-label="Next screenshot"
-                    >
-                        <ChevronRight />
-                    </button>
-                    <div className="gallery-count">
-                        {currentIndex + 1} / {images.length}
-                    </div>
-                </>
-            )}
+                {images.length > 1 && (
+                    <>
+                        <button
+                            className="gallery-arrow prev"
+                            onClick={() => move(-1)}
+                            aria-label="Previous screenshot"
+                        >
+                            <ChevronLeft />
+                        </button>
+                        <button
+                            className="gallery-arrow next"
+                            onClick={() => move(1)}
+                            aria-label="Next screenshot"
+                        >
+                            <ChevronRight />
+                        </button>
+                    </>
+                )}
+            </div>
         </div>
     )
 }
