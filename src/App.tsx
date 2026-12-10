@@ -48,7 +48,7 @@ export default function App() {
       </section>
 
       <section className="metrics wrap">
-        <div><strong>3.5+</strong><span>Years in software development</span></div>
+        <div><strong>3.7+</strong><span>Years in software development</span></div>
         <div><strong>Flutter</strong><span>Core mobile expertise</span></div>
         <div><strong>React + Node</strong><span>Growing full-stack toolkit</span></div>
         <div><strong>20+</strong><span>Android & iOS production builds</span></div>
@@ -59,7 +59,15 @@ export default function App() {
         <div className="project-grid">
           {featured.map((project, index) => (
             <motion.article className={`project-card project-${index + 1}`} key={project.name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={fade}>
-              <div className="project-art"><div className="art-window"><div className="window-bar"><i/><i/><i/><span>{project.name}</span></div><div className="art-content"><div className="art-line wide"/><div className="art-line"/><div className="art-blocks"><b/><b/><b/></div><div className="art-line wide"/></div></div><span className="art-number">0{index + 1}</span></div>
+              <div className="project-art">
+  <img
+    src={project.image}
+    alt={`${project.name} application screenshot`}
+    className="project-image"
+    loading="lazy"
+  />
+  <span className="art-number">0{index + 1}</span>
+</div>
               <div className="project-body"><div className="project-category">{project.category}</div><h3>{project.name}</h3><p>{project.summary}</p><p className="contribution">{project.contribution}</p>
                 <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
                 <div className="project-footer"><div className="store-links">{project.appStore && <StoreLink href={project.appStore}><Smartphone size={14}/> App Store</StoreLink>}{project.play && <StoreLink href={project.play}><Globe size={14}/> Google Play</StoreLink>}</div></div>
@@ -78,7 +86,7 @@ export default function App() {
       <section className="section wrap" id="skills"><div className="section-heading"><div><div className="eyebrow">TOOLKIT</div><h2>What I work with.</h2></div><p>A practical toolkit spanning mobile, frontend, backend and delivery.</p></div><div className="skills-grid">{skills.map((skill, i) => {const icons = [Smartphone, Layers3, Server, Cloud]; const Icon = icons[i]; return <div className="skill-card" key={skill.group}><div className="skill-icon"><Icon size={21}/></div><h3>{skill.group}</h3><div className="tags">{skill.items.map(item => <span key={item}>{item}</span>)}</div></div>})}</div></section>
 
       <section className="contact-section" id="contact"><div className="wrap contact-inner"><div className="eyebrow">HAVE A PROJECT OR ROLE IN MIND?</div><h2>Let's build something<br/><span>that matters.</span></h2><p>I'm open to discussing software development opportunities and interesting product work.</p><a className="button button-primary" href="mailto:jayankeasavvennih@gmail.com"><Mail size={17}/> jayankeasavvennih@gmail.com <ArrowUpRight size={16}/></a><div className="contact-social"><a href="https://github.com/Jayankeasavvennih" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a><a href="https://www.linkedin.com/in/jayan-keasav-vennih-r-n" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14}/></a></div></div></section>
-      <footer className="footer wrap"><a className="brand" href="#home">JK<span>.</span></a><span>Designed & built with React · © {new Date().getFullYear()} Jayan Keasav Vennih R N</span><a href="#home">Back to top ↑</a></footer>
+      <footer className="footer wrap"><a className="brand" href="#home">Jayan Keasav Vennih R N<span>.</span></a><span>Designed & built with React · © {new Date().getFullYear()} Jayan Keasav Vennih R N</span><a href="#home">Back to top ↑</a></footer>
     </main>
   )
 }

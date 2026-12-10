@@ -8,6 +8,7 @@ export type Project = {
   play?: string
   appStore?: string
   featured?: boolean
+  image: string
 }
 
 export const projects: Project[] = [
@@ -20,6 +21,7 @@ export const projects: Project[] = [
     highlights: ['Preventive and corrective maintenance workflows', 'Technician operations and asset management', 'GPS and map-based plant context', 'Photo uploads and offline-friendly workflows'],
     play: 'https://play.google.com/store/apps/details?id=com.bge.eng.prod',
     featured: true,
+    image: '/images/projects/brighter-app.png',
   },
   {
     name: 'MyThings',
@@ -31,6 +33,7 @@ export const projects: Project[] = [
     play: 'https://play.google.com/store/apps/details?id=com.mythings.app',
     appStore: 'https://apps.apple.com/in/app/mythings/id1624851591',
     featured: true,
+    image: '/images/projects/brighter-app.png',
   },
   {
     name: 'FlagUp',
@@ -42,6 +45,7 @@ export const projects: Project[] = [
     play: 'https://play.google.com/store/apps/details?id=app.flagup.com',
     appStore: 'https://apps.apple.com/in/app/flagup/id6747434333',
     featured: true,
+    image: '/images/projects/brighter-app.png',
   },
   {
     name: 'FleetYes',
@@ -52,6 +56,7 @@ export const projects: Project[] = [
     highlights: ['Mobile-first fleet workflows', 'Production app delivery'],
     play: 'https://play.google.com/store/apps/details?id=com.fleetyes.afp',
     appStore: 'https://apps.apple.com/in/app/fleetyes-afp/id6748867679',
+    image: '/images/projects/brighter-app.png',
   },
   {
     name: 'FarmingUK',
@@ -62,6 +67,7 @@ export const projects: Project[] = [
     highlights: ['News and content browsing', 'API-connected content screens', 'Offline-friendly reading experience'],
     play: 'https://play.google.com/store/apps/details?id=com.farminguk.agrios.android',
     appStore: 'https://apps.apple.com/in/app/farminguk/id6450222438',
+    image: '/images/projects/brighter-app.png',
   },
 ]
 
