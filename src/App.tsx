@@ -2,6 +2,8 @@
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import {
+  Sun,
+  Moon,
   ArrowDown,
   ArrowUpRight,
   Github,
@@ -19,6 +21,7 @@ import {
 
 import { projects, skills } from './data'
 import ProjectGallery from './components/ProjectGallery'
+import { useEffect, useState } from 'react'
 
 const fade = {
   hidden: { opacity: 0, y: 22 },
@@ -50,6 +53,17 @@ function StoreLink({
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    const savedTheme = window.localStorage.getItem('portfolio-theme')
+    return savedTheme === 'light' ? 'light' : 'dark'
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    window.localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
+
   const featured = projects.filter((project) => project.featured)
   const more = projects.filter((project) => !project.featured)
 
@@ -70,12 +84,23 @@ export default function App() {
           <a href="#contact">Contact</a>
         </div>
 
-        <a
-          className="nav-cta"
-          href="mailto:jayankeasavvennih@gmail.com"
-        >
-          Let's talk <ArrowUpRight size={15} />
-        </a>
+        <div className="nav-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <a
+            className="nav-cta"
+            href="mailto:jayankeasavvennih@gmail.com"
+          >
+            Let's talk <ArrowUpRight size={15} />
+          </a>
+        </div>
       </nav>
 
       {/* Hero */}
