@@ -21,6 +21,7 @@ import {
 
 import { projects, skills } from './data'
 import ProjectGallery from './components/ProjectGallery'
+import ProfileCard from './components/ProfileCard'
 import { useEffect, useState } from 'react'
 
 const fade = {
@@ -81,6 +82,7 @@ export default function App() {
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
+          <a href="#profile-card">Profile Card</a>
           <a href="#contact">Contact</a>
         </div>
 
@@ -215,6 +217,8 @@ export default function App() {
           <span>Android & iOS production builds</span>
         </div>
       </section>
+
+      <ProfileCard />
 
       {/* Projects */}
       <section className="section wrap" id="work">
