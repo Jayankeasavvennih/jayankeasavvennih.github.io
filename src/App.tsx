@@ -6,6 +6,7 @@ import {
   Moon,
   ArrowDown,
   ArrowUpRight,
+  Download,
   Github,
   Linkedin,
   Mail,
@@ -139,6 +140,16 @@ export default function App() {
               href="mailto:jayankeasavvennih@gmail.com"
             >
               Get in touch <ArrowUpRight size={16} />
+            </a>
+
+            <a
+              className="button button-quiet"
+              href="https://drive.google.com/uc?export=download&id=1Qy9paDyj7wkcf8YxTf8oIktj2Mrq5Z7Z"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Download resume from Google Drive"
+            >
+              Download resume <Download size={16} />
             </a>
           </div>
 
